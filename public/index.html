@@ -35,23 +35,26 @@
       <div id="print-header" class="print-only"></div>
 
       <header class="hero">
-        <div class="meta-row">
+        <div class="masthead">
+          <span class="masthead-brand">SIGHTLINE TAX DESK</span>
           <a
             id="last-verified"
-            class="meta-pill meta-pill--link"
+            class="masthead-meta mono"
             href="https://dor.wa.gov/taxes-rates/retail-sales-tax/services-newly-subject-retail-sales-tax"
             target="_blank"
             rel="noopener noreferrer"
-          >Last verified: 2026-12-22 ↗</a>
-          <span class="meta-pill meta-pill--muted">Effective Oct 1, 2025</span>
-          <span class="meta-pill meta-pill--muted">Laws of 2025, Ch. 422</span>
+          >WA ESSB 5814 · VERIFIED 2026-12-22 ↗</a>
         </div>
         <h1>WA ESSB 5814 Sales Tax &amp; B&amp;O Triage</h1>
+        <div class="meta-tags">
+          <span class="meta-tag mono">EFFECTIVE OCT 1, 2025</span>
+          <span class="meta-tag mono">LAWS OF 2025, CH. 422</span>
+        </div>
         <p class="subtitle">
           Check retail sales tax, B&amp;O classification shifts, and live WA DOR destination rates in 3 clicks.
         </p>
         <p class="authority-line">
-          Laws of 2025, Ch. 422 · Deterministic WA DOR rule lookup (no AI guessing) · Live rates via <span class="mono">webgis.dor.wa.gov</span>
+          Deterministic WA DOR rule lookup (no AI guessing) · Live rates via <span class="mono">webgis.dor.wa.gov</span>
         </p>
 
         <div class="assumptions" aria-label="Default assumptions">
@@ -73,20 +76,20 @@
       </header>
 
       <section id="step-1" class="panel" aria-labelledby="step-1-heading">
-        <h2 id="step-1-heading">1. Pick service category</h2>
+        <h2 id="step-1-heading"><span class="step-num mono">01</span> · What kind of work are you billing?</h2>
         <div id="category-grid" class="cat-grid"></div>
         <p id="load-error" class="inline-error" hidden></p>
       </section>
 
       <section id="step-2" class="panel panel--empty" aria-labelledby="step-2-heading">
-        <h2 id="step-2-heading">2. Pick exact scenario</h2>
+        <h2 id="step-2-heading"><span class="step-num mono">02</span> · Which exact situation fits this invoice?</h2>
         <p id="scenario-hint" class="hint">Select a service category above to see matching scenarios.</p>
         <div id="scenario-list" class="chip-list"></div>
         <article id="verdict-card" class="verdict-card" hidden aria-live="polite"></article>
       </section>
 
       <section id="step-3" class="panel panel--muted-step" aria-labelledby="step-3-heading">
-        <h2 id="step-3-heading">3. Optional: Live WA Destination Rate &amp; My DOR Location Code</h2>
+        <h2 id="step-3-heading"><span class="step-num mono">03</span> · Pull the live WA rate &amp; filing code <span class="opt-tag">(optional)</span></h2>
         <form id="rate-form" class="rate-form" novalidate>
           <div class="field-grid">
             <label class="field">

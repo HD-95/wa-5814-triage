@@ -607,7 +607,7 @@ async function init() {
     const res = await fetch("/data/rules.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.rules = await res.json();
-    els.lastVerified.textContent = `Last verified: ${state.rules.meta.last_verified} ↗`;
+    els.lastVerified.textContent = `WA ESSB 5814 · VERIFIED ${state.rules.meta.last_verified} ↗`;
     els.lastVerified.href = state.rules.meta.dor_hub_url;
     els.footerHubLink.href = state.rules.meta.dor_hub_url;
     renderCategories();
