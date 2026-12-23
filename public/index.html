@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WA ESSB 5814 Sales Tax &amp; B&amp;O Triage — WA Service Tax Checker</title>
+    <meta
+      name="description"
+      content="Free, no-login Washington ESSB 5814 triage tool. Check retail sales tax vs. Service B&amp;O, bundled-invoice warnings, official WA DOR IGS links, and live destination tax rates + 4-digit location codes."
+    />
+    <meta name="theme-color" content="#0f5c4d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="WA ESSB 5814 Sales Tax &amp; B&amp;O Triage" />
+    <meta
+      property="og:description"
+      content="Check WA ESSB 5814 retail sales taxability, B&amp;O classification shifts, official DOR guidance, and live destination rates + My DOR location codes in 3 clicks."
+    />
+    <meta property="og:url" content="https://wa-5814-triage.aychdee555.workers.dev/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="WA ESSB 5814 Sales Tax &amp; B&amp;O Triage" />
+    <meta
+      name="twitter:description"
+      content="Free 3-click WA ESSB 5814 service taxability checker + live WA DOR destination rate &amp; location code lookup."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5c4d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='700' fill='%23ffffff'%3EWA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <div id="print-header" class="print-only"></div>
+
+      <header class="hero">
+        <div class="meta-row">
+          <a
+            id="last-verified"
+            class="meta-pill meta-pill--link"
+            href="https://dor.wa.gov/taxes-rates/retail-sales-tax/services-newly-subject-retail-sales-tax"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Last verified: 2026-12-22 ↗</a>
+          <span class="meta-pill meta-pill--muted">Effective Oct 1, 2025</span>
+          <span class="meta-pill meta-pill--muted">Laws of 2025, Ch. 422</span>
+        </div>
+        <h1>WA ESSB 5814 Sales Tax &amp; B&amp;O Triage</h1>
+        <p class="subtitle">
+          Check retail sales tax, B&amp;O classification shifts, and live WA DOR destination rates in 3 clicks.
+        </p>
+        <p class="authority-line">
+          Laws of 2025, Ch. 422 · Deterministic WA DOR rule lookup (no AI guessing) · Live rates via <span class="mono">webgis.dor.wa.gov</span>
+        </p>
+
+        <div class="assumptions" aria-label="Default assumptions">
+          <div class="toggle-wrap">
+            <span class="toggle-label">Contract date:</span>
+            <div class="segmented" role="group" aria-label="Contract date">
+              <button type="button" class="seg-btn" data-contract="post" aria-pressed="true">
+                On / after Oct 1, 2025
+              </button>
+              <button type="button" class="seg-btn" data-contract="pre" aria-pressed="false">
+                Before Oct 1, 2025
+              </button>
+            </div>
+          </div>
+          <p class="location-note">
+            Applies to WA and out-of-state vendors billing WA buyers (destination sourcing). Out-of-state buyers receiving services outside WA owe $0 WA sales tax.
+          </p>
+        </div>
+      </header>
+
+      <section id="step-1" class="panel" aria-labelledby="step-1-heading">
+        <h2 id="step-1-heading">1. Pick service category</h2>
+        <div id="category-grid" class="cat-grid"></div>
+        <p id="load-error" class="inline-error" hidden></p>
+      </section>
+
+      <section id="step-2" class="panel panel--empty" aria-labelledby="step-2-heading">
+        <h2 id="step-2-heading">2. Pick exact scenario</h2>
+        <p id="scenario-hint" class="hint">Select a service category above to see matching scenarios.</p>
+        <div id="scenario-list" class="chip-list"></div>
+        <article id="verdict-card" class="verdict-card" hidden aria-live="polite"></article>
+      </section>
+
+      <section id="step-3" class="panel panel--muted-step" aria-labelledby="step-3-heading">
+        <h2 id="step-3-heading">3. Optional: Live WA Destination Rate &amp; My DOR Location Code</h2>
+        <form id="rate-form" class="rate-form" novalidate>
+          <div class="field-grid">
+            <label class="field">
+              <span>Buyer WA ZIP <strong aria-hidden="true">*</strong></span>
+              <input
+                id="zip-input"
+                name="zip"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{5}"
+                maxlength="5"
+                autocomplete="postal-code"
+                placeholder="98109"
+                required
+              />
+            </label>
+            <label class="field">
+              <span>Invoice Amount ($) <span class="opt-tag">(optional)</span></span>
+              <input
+                id="amount-input"
+                name="amount"
+                type="text"
+                inputmode="decimal"
+                placeholder="2500.00"
+              />
+            </label>
+            <label class="field field--wide">
+              <span>Street Address <span class="opt-tag">(optional — for rooftop rate)</span></span>
+              <input
+                id="addr-input"
+                name="addr"
+                type="text"
+                maxlength="120"
+                autocomplete="street-address"
+                placeholder="400 Broad St"
+              />
+            </label>
+            <label class="field">
+              <span>City <span class="opt-tag">(optional)</span></span>
+              <input
+                id="city-input"
+                name="city"
+                type="text"
+                maxlength="60"
+                autocomplete="address-level2"
+                placeholder="Seattle"
+              />
+            </label>
+          </div>
+          <button id="rate-submit" type="submit" class="btn-primary btn-primary--quiet">
+            Calculate WA Tax &amp; Code
+          </button>
+        </form>
+        <div id="rate-result" class="rate-result" hidden aria-live="polite"></div>
+      </section>
+
+      <footer class="footer">
+        <p class="footer-brand">
+          Independent tool built by
+          <a href="https://sightlineassetai.com" target="_blank" rel="noopener">Sightline Asset AI</a>
+          — custom web tools &amp; website modernization. Not affiliated with or endorsed by the Washington State Department of Revenue. Provided &ldquo;as-is&rdquo; for informational triage only (not tax, accounting, or legal advice). Zero accounts; no business or invoice data stored.
+        </p>
+        <p class="footer-links">
+          <a
+            id="footer-hub-link"
+            href="https://dor.wa.gov/taxes-rates/retail-sales-tax/services-newly-subject-retail-sales-tax"
+            target="_blank"
+            rel="noopener noreferrer"
+          >WA DOR ESSB 5814 Hub</a>
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

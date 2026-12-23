@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "last_verified": "2026-12-22",
+    "effective_date": "2025-10-01",
+    "dor_hub_url": "https://dor.wa.gov/taxes-rates/retail-sales-tax/services-newly-subject-retail-sales-tax",
+    "penalty_relief_url": "https://dor.wa.gov/taxes-rates/retail-sales-tax/services-newly-subject-retail-sales-tax/essb-5814-penalty-relief-program",
+    "rate_fallback_url": "https://webgis.dor.wa.gov/taxratelookup/",
+    "bo_rates": {
+      "service_and_other": "Service & Other B&O (check WA DOR tier)",
+      "retailing": "Retailing B&O (0.471%)"
+    }
+  },
+  "categories": [
+    {
+      "id": "it_support",
+      "label": "IT & Tech Support",
+      "short_desc": "Help desk, network support, IT consulting, data processing",
+      "igs_url": "https://dor.wa.gov/laws-rules/interim_guidance_statements/interim-guidance-statement-regarding-changes-made-essb-5814-information-technology-services",
+      "scenarios": [
+        {
+          "id": "helpdesk_network",
+          "label": "Help desk, network support, managed IT (MSP), or IT training",
+          "verdict": "TAXABLE_RETAIL",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Retailing B&O + Retail Sales Tax",
+          "summary": "Help desk, network support, system administration, and IT training sold to consumers are retail sales starting Oct 1, 2025.",
+          "exclusion_notes": "Resellers with a valid WA Reseller Permit or qualifying Multiple Points of Use (MPU) buyers may be exempt—collect documentation before skipping tax.",
+          "bundled_warning": "Separate any exempt web hosting or domain renewals onto their own invoice line items rather than rolling them into a lump-sum MSP fee.",
+          "pre_oct_2025_rule": "For written contracts executed before Oct 1, 2025, review WA DOR's existing-contract transition guidance before billing.",
+          "citation_anchor": "ESSB 5814 — Information Technology Services IGS"
+        },
+        {
+          "id": "it_consulting_data",
+          "label": "IT consulting, system integration, data processing, or data entry",
+          "verdict": "TAXABLE_RETAIL",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Retailing B&O + Retail Sales Tax",
+          "summary": "IT consulting, data processing, and data entry are subject to retailing B&O and retail sales tax; the prior DAS human-effort exclusion was removed.",
+          "exclusion_notes": "Confirm sourcing follows WA destination rules (where the buyer receives the service) if your customer operates in multiple states.",
+          "bundled_warning": "If bundled with non-taxable business advisory or payment processing, itemize each service clearly on the invoice.",
+          "pre_oct_2025_rule": "For written contracts executed before Oct 1, 2025, review WA DOR's existing-contract transition guidance before billing.",
+          "citation_anchor": "ESSB 5814 — Information Technology Services IGS"
+        },
+        {
+          "id": "hosting_domains_payments",
+          "label": "Standalone web hosting, domain registration, or payment processing",
+          "verdict": "EXEMPT_SERVICE_BO",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Service & Other B&O (No Retail Sales Tax)",
+          "summary": "WA DOR excludes standalone web hosting, domain registration, and payment processing from newly taxable IT services.",
+          "exclusion_notes": "Confirm zero help desk, security monitoring, server troubleshooting, or software customization is included in the same charge.",
+          "bundled_warning": "Warning: Combining exempt hosting/domain fees with taxable IT support or site edits in one non-itemized price can make the entire invoice taxable.",
+          "pre_oct_2025_rule": "Unchanged if billed strictly as standalone excluded hosting, domain, or payment processing.",
+          "citation_anchor": "ESSB 5814 — Information Technology Services IGS"
+        },
+        {
+          "id": "it_resale_mpu",
+          "label": "Resold IT services, affiliate transfers, or multi-state MPU use",
+          "verdict": "MIXED_REVIEW",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Retailing / Wholesaling B&O (verify exemption)",
+          "summary": "Wholesale resale, affiliated-group transfers, and business Multiple Points of Use (MPU) exemptions require specific statutory documentation.",
+          "exclusion_notes": "Verify whether the buyer provided a valid WA Reseller Permit, MPU exemption certificate, or qualifies as a nonprofit/government/school buyer.",
+          "bundled_warning": "Do not treat an entire contract as exempt unless every line item and buyer exemption certificate matches WA DOR rules.",
+          "pre_oct_2025_rule": "Check both the existing-contract transition guidance and current exemption certificate dates before invoicing.",
+          "citation_anchor": "ESSB 5814 — Information Technology Services IGS"
+        }
+      ]
+    },
+    {
+      "id": "custom_software_web",
+      "label": "Custom Software & Websites",
+      "short_desc": "Custom sites, apps, APIs, prewritten software customization",
+      "igs_url": "https://dor.wa.gov/laws-rules/interim_guidance_statements/interim-guidance-statement-regarding-changes-made-essb-5814-custom-website-development-services",
+      "scenarios": [
+        {
+          "id": "custom_web_build",
+          "label": "Custom website design, development, rebuilds, or site support",
+          "verdict": "TAXABLE_RETAIL",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Retailing B&O + Retail Sales Tax",
+          "summary": "Custom website design, development, and ongoing site support are retail sales subject to WA retail sales tax starting Oct 1, 2025.",
+          "exclusion_notes": "Check sourcing to the buyer's WA location. Resellers with a valid WA Reseller Permit may purchase for resale without paying retail sales tax.",
+          "bundled_warning": "Break out standalone web hosting or domain registration on separate invoice lines so they are not bundled with taxable development.",
+          "pre_oct_2025_rule": "Written website contracts signed before Oct 1, 2025 may have transition rules—check WA DOR's existing-contract guidance.",
+          "citation_anchor": "ESSB 5814 — Custom Website Development IGS",
+          "igs_url": "https://dor.wa.gov/laws-rules/interim_guidance_statements/interim-guidance-statement-regarding-changes-made-essb-5814-custom-website-development-services"
+        },
+        {
+          "id": "custom_software_dev",
+          "label": "Custom software, scripts/APIs, or prewritten software customization",
+          "verdict": "TAXABLE_RETAIL",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Retailing B&O + Retail Sales Tax",
+          "summary": "Access to and use of custom software, plus customization of prewritten software, are classified as retail sales starting Oct 1, 2025.",
+          "exclusion_notes": "Licensing for use both inside and outside Washington may qualify for the MPU exemption if properly documented by the business buyer.",
+          "bundled_warning": "Separate unmodified software licensing, exempt hosting, and custom coding charges clearly on every milestone or retainer invoice.",
+          "pre_oct_2025_rule": "Written software contracts signed before Oct 1, 2025 may qualify for transition treatment—check WA DOR's existing-contract guidance.",
+          "citation_anchor": "ESSB 5814 — Custom Software IGS",
+          "igs_url": "https://dor.wa.gov/laws-rules/interim_guidance_statements/interim-guidance-statement-regarding-changes-made-essb-5814-custom-software"
+        },
+        {
+          "id": "web_hosting_domains",
+          "label": "Standalone web hosting or domain registration (no dev/support)",
+          "verdict": "EXEMPT_SERVICE_BO",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Service & Other B&O (No Retail Sales Tax)",
+          "summary": "Standalone web hosting and domain registration are explicitly excluded from custom website development retail sales tax.",
+          "exclusion_notes": "Confirm no theme edits, bug fixes, plugin updates, or custom website support hours are included inside the hosting charge.",
+          "bundled_warning": "Warning: Bundling exempt hosting or domains with taxable maintenance or custom site edits in one non-itemized price can taint the whole invoice.",
+          "pre_oct_2025_rule": "Unchanged when billed strictly as standalone hosting or domain registration.",
+          "citation_anchor": "ESSB 5814 — Custom Website Development IGS",
+          "igs_url": "https://dor.wa.gov/laws-rules/interim_guidance_statements/interim-guidance-statement-regarding-changes-made-essb-5814-custom-website-development-services"
+        },
+        {
+          "id": "web_consulting_training",
+          "label": "Website strategy/consulting or training without custom code",
+          "verdict": "MIXED_REVIEW",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Check IGS (Service B&O vs. Retailing)",
+          "summary": "Taxability depends on whether consulting or training is part of custom website/software delivery or live interactive presentation.",
+          "exclusion_notes": "Live interactive workshops or IT training can trigger retail sales tax separately under the live presentations or IT services rules.",
+          "bundled_warning": "Itemize advisory sessions separately from coding, design, and live workshop fees so each component is evaluated cleanly.",
+          "pre_oct_2025_rule": "Review WA DOR's existing-contract transition guidance for multi-phase engagements signed before Oct 1, 2025.",
+          "citation_anchor": "ESSB 5814 — Custom Website Development IGS",
+          "igs_url": "https://dor.wa.gov/laws-rules/interim_guidance_statements/interim-guidance-statement-regarding-changes-made-essb-5814-custom-website-development-services"
+        }
+      ]
+    },
+    {
+      "id": "advertising",
+      "label": "Advertising & SEO",
+      "short_desc": "Ad design, SEO, campaign management, media placement",
+      "igs_url": "https://dor.wa.gov/laws-rules/interim_guidance_statements/interim-guidance-statement-regarding-changes-made-essb-5814-advertising-services",
+      "scenarios": [
+        {
+          "id": "digital_seo",
+          "label": "SEO, paid search/social management, or digital ad campaigns",
+          "verdict": "TAXABLE_RETAIL",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Retailing B&O + Retail Sales Tax",
+          "summary": "Ad design, placement, campaign planning, lead generation, SEO, and online ad space acquisition are subject to WA retail sales tax starting Oct 1, 2025.",
+          "exclusion_notes": "Check sourcing rules carefully for national campaigns—sales tax depends on where the buyer receives or uses the advertising service.",
+          "bundled_warning": "If bundled with exempt print/billboard buys or non-taxable advisory on one lump-sum invoice, break out line items separately.",
+          "pre_oct_2025_rule": "If executed as a written contract before Oct 1, 2025, check WA DOR existing-contract transition guidance before billing.",
+          "citation_anchor": "ESSB 5814 — Advertising Services IGS"
+        },
+        {
+          "id": "print_billboard",
+          "label": "Print newspapers, radio/TV broadcast, fixed signage, or billboards",
+          "verdict": "EXEMPT_SERVICE_BO",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Service & Other B&O (No Retail Sales Tax)",
+          "summary": "Statutory exclusions cover print newspapers, radio/TV advertising, fixed signage, and static out-of-home billboard advertising.",
+          "exclusion_notes": "Confirm no digital campaign design, analytics dashboard, SEO, or custom landing page work is bundled into the same fee.",
+          "bundled_warning": "Warning: Combining exempt print/billboard work with taxable digital or creative services in one non-itemized price can make the entire invoice taxable.",
+          "pre_oct_2025_rule": "Unchanged if strictly within the excluded traditional media categories.",
+          "citation_anchor": "ESSB 5814 — Advertising Services IGS"
+        },
+        {
+          "id": "ad_spend_mixed",
+          "label": "Pass-through ad spend as agent or mixed creative + print retainer",
+          "verdict": "MIXED_REVIEW",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Check IGS (Agency vs. Retailing)",
+          "summary": "True agent pass-through ad spend (meeting WA DOR WAC 458-20-111 rules) and mixed digital/print retainers require line-by-line review.",
+          "exclusion_notes": "If you buy media in your own name and mark it up, the full amount is typically included in taxable gross receipts unless strict agency criteria apply.",
+          "bundled_warning": "Never invoice management fees, digital creative, and exempt media buys as one unitemized retainer.",
+          "pre_oct_2025_rule": "Check existing-contract transition guidance if the retainer began under a written agreement before Oct 1, 2025.",
+          "citation_anchor": "ESSB 5814 — Advertising Services IGS"
+        }
+      ]
+    },
+    {
+      "id": "live_presentations",
+      "label": "Live Presentations",
+      "short_desc": "In-person or live online workshops, webinars, and courses",
+      "igs_url": "https://dor.wa.gov/laws-rules/interim_guidance_statements/interim-guidance-statement-regarding-changes-made-essb-5814-live-presentations",
+      "scenarios": [
+        {
+          "id": "live_workshops_webinars",
+          "label": "Live in-person or Zoom workshops, webinars, seminars, or courses",
+          "verdict": "TAXABLE_RETAIL",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Retailing B&O + Retail Sales Tax",
+          "summary": "In-person or internet-delivered workshops, webinars, lectures, and courses with real-time interaction are retail sales starting Oct 1, 2025.",
+          "exclusion_notes": "Source in-person events to the venue address and remote live webinars to the attendee's/buyer's destination address.",
+          "bundled_warning": "Separate excluded items (such as 1-on-1 tutoring or accredited coursework) from ticketed live workshops on the invoice.",
+          "pre_oct_2025_rule": "Check WA DOR's existing-contract transition guidance for live training contracts signed before Oct 1, 2025.",
+          "citation_anchor": "ESSB 5814 — Live Presentations IGS"
+        },
+        {
+          "id": "accredited_tutoring_events",
+          "label": "Accredited school/college classes, tutoring, performances, or sports",
+          "verdict": "EXEMPT_SERVICE_BO",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Service & Other B&O (No Retail Sales Tax)",
+          "summary": "WA DOR excludes accredited preschool, K-12, and higher-ed courses, tutoring, performances, and sports events from live presentation retail sales tax.",
+          "exclusion_notes": "Also check the July 1, 2026 WA DOR Special Notice adding new exclusions from retail sales for certain live presentations.",
+          "bundled_warning": "Warning: Combining exempt performances or tutoring with taxable interactive workshops in one lump-sum ticket can trigger retail sales tax on the whole price.",
+          "pre_oct_2025_rule": "Unchanged if strictly within an excluded education, tutoring, performance, or sports category.",
+          "citation_anchor": "ESSB 5814 — Live Presentations IGS"
+        },
+        {
+          "id": "recorded_hybrid_schools",
+          "label": "Pre-recorded courses, hybrid Q&A bundles, or school/library sales",
+          "verdict": "MIXED_REVIEW",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Check IGS (DAS / July 2026 Notice)",
+          "summary": "Pre-recorded on-demand courses may be taxed separately as digital goods/DAS, and July 1, 2026 exemptions affect qualifying schools, libraries, and live exclusions.",
+          "exclusion_notes": "Review both the Live Presentations IGS and the WA DOR hub's July 1, 2026 Special Notices before applying an exemption.",
+          "bundled_warning": "Price pre-recorded libraries, live Q&A sessions, and coaching separately to avoid tainting non-taxable items.",
+          "pre_oct_2025_rule": "Verify contract execution date and check whether pre-recorded content was already taxable as a digital product before Oct 1, 2025.",
+          "citation_anchor": "ESSB 5814 — Live Presentations IGS"
+        }
+      ]
+    },
+    {
+      "id": "temp_staffing",
+      "label": "Temporary Staffing",
+      "short_desc": "Contract temp workers filling short-term workforce needs",
+      "igs_url": "https://dor.wa.gov/laws-rules/interim_guidance_statements/interim-guidance-statement-regarding-changes-made-essb-5814-temporary-staffing-services",
+      "scenarios": [
+        {
+          "id": "general_temp_staffing",
+          "label": "Supplying W-2 temp workers to supplement a business workforce",
+          "verdict": "TAXABLE_RETAIL",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Retailing B&O + Retail Sales Tax",
+          "summary": "Providing your own employees on a temporary contract/fee basis to supplement another business's workforce is a retail sale starting Oct 1, 2025.",
+          "exclusion_notes": "Prior to Oct 1, 2025 taxability followed the worker's underlying activity; now non-exempt temp staffing itself is subject to retail sales tax.",
+          "bundled_warning": "Do not blend exempt direct-hire placement fees or paymaster services into the same unitemized invoice as temp staffing hours.",
+          "pre_oct_2025_rule": "For written staffing agreements executed before Oct 1, 2025, check WA DOR existing-contract transition guidance.",
+          "citation_anchor": "ESSB 5814 — Temporary Staffing Services IGS"
+        },
+        {
+          "id": "hospital_staffing",
+          "label": "Temporary staff supplied to licensed hospitals (RCW 70.41 / 71.12)",
+          "verdict": "EXEMPT_SERVICE_BO",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Service & Other B&O (No Retail Sales Tax)",
+          "summary": "Temporary staffing provided to hospitals licensed under chapter 70.41 or 71.12 RCW is excluded from retail sales under ESSB 5814.",
+          "exclusion_notes": "Confirm the facility holds a qualifying RCW 70.41 or 71.12 license and review the July 1, 2026 WA DOR Special Notice modifying the hospital exclusion.",
+          "bundled_warning": "Warning: Mixing staffing hours for non-hospital clinics or affiliates with exempt licensed-hospital hours on one lump-sum invoice can trigger tax.",
+          "pre_oct_2025_rule": "Confirm hospital licensing documentation for all periods, including post-July 1, 2026 rule updates.",
+          "citation_anchor": "ESSB 5814 — Temporary Staffing Services IGS"
+        },
+        {
+          "id": "direct_hire_outsourcing",
+          "label": "Direct-hire recruiting, 1099 contractors, paymaster, or outsourcing",
+          "verdict": "EXEMPT_SERVICE_BO",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Service & Other B&O (No Retail Sales Tax)",
+          "summary": "WA DOR excludes direct-hire placements, independent contractors, paymaster services, and third-party outsourcing from temporary staffing retail sales tax.",
+          "exclusion_notes": "Double-check that the worker is not your W-2 employee assigned temporarily under the client's direction—otherwise the IT/staffing rules may still apply.",
+          "bundled_warning": "Warning: Bundling direct-hire placement fees with taxable W-2 temp staffing on one unitemized bill can expose the whole invoice to sales tax.",
+          "pre_oct_2025_rule": "Unchanged if strictly outside the statutory temporary staffing definition (and not another taxable retail service).",
+          "citation_anchor": "ESSB 5814 — Temporary Staffing Services IGS"
+        },
+        {
+          "id": "staffing_hybrid",
+          "label": "Mixed temp staffing + managed outsourcing or school/affiliate sales",
+          "verdict": "MIXED_REVIEW",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Check IGS (Fact-specific)",
+          "summary": "Hybrid staffing/outsourcing contracts, affiliate transfers, and July 1, 2026 school/library purchases require reviewing all WA DOR staffing factors.",
+          "exclusion_notes": "Evaluate who recruits, employs, directs, and replaces the worker against the checklist in the Temporary Staffing IGS.",
+          "bundled_warning": "Separate pure temp staffing line items from fixed-fee deliverable outsourcing so exempt work is not tainted.",
+          "pre_oct_2025_rule": "Review existing-contract transition guidance for master service agreements signed before Oct 1, 2025.",
+          "citation_anchor": "ESSB 5814 — Temporary Staffing Services IGS"
+        }
+      ]
+    },
+    {
+      "id": "security_investigations",
+      "label": "Security & Investigations",
+      "short_desc": "Guards, alarm monitoring, armored car, background checks",
+      "igs_url": "https://dor.wa.gov/laws-rules/interim_guidance_statements/interim-guidance-statement-regarding-changes-made-essb-5814-investigation-security-security",
+      "scenarios": [
+        {
+          "id": "guards_monitoring_armored",
+          "label": "Security guards, alarm monitoring, security systems, or armored car",
+          "verdict": "TAXABLE_RETAIL",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Retailing B&O + Retail Sales Tax",
+          "summary": "Security guard, security monitoring, security systems, and armored car services sold to consumers are retail sales starting Oct 1, 2025.",
+          "exclusion_notes": "Source physical guard and armored car services to the site/destination where the customer receives the service.",
+          "bundled_warning": "Itemize excluded locksmith calls separately from security monitoring or guard coverage.",
+          "pre_oct_2025_rule": "For written monitoring or guard contracts signed before Oct 1, 2025, review WA DOR existing-contract transition guidance.",
+          "citation_anchor": "ESSB 5814 — Investigation & Security Services IGS"
+        },
+        {
+          "id": "investigations_checks",
+          "label": "Private investigation, background checks, fingerprinting, or polygraph",
+          "verdict": "TAXABLE_RETAIL",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Retailing B&O + Retail Sales Tax",
+          "summary": "Private detective, background checks, fingerprinting, polygraph, missing-person, and skip-tracing services are retail sales starting Oct 1, 2025.",
+          "exclusion_notes": "Confirm buyer location for destination sourcing when screening applicants or subjects across multiple states.",
+          "bundled_warning": "Break out any government filing pass-through fees or exempt advisory work onto separate invoice lines.",
+          "pre_oct_2025_rule": "Check WA DOR existing-contract transition guidance for retainer agreements signed before Oct 1, 2025.",
+          "citation_anchor": "ESSB 5814 — Investigation & Security Services IGS"
+        },
+        {
+          "id": "locksmith_services",
+          "label": "Standalone locksmith services",
+          "verdict": "EXEMPT_SERVICE_BO",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Service & Other B&O (No Retail Sales Tax)",
+          "summary": "Standalone locksmith services are listed as excluded on the WA DOR ESSB 5814 hub (note: hardware sales may remain separately taxable).",
+          "exclusion_notes": "Confirm no security monitoring, alarm system service, or guard work is rolled into the locksmith labor charge.",
+          "bundled_warning": "Warning: Combining exempt locksmith labor with taxable security systems or monitoring in one non-itemized price can make the entire invoice taxable.",
+          "pre_oct_2025_rule": "Unchanged for standalone locksmith labor; verify retail taxability of physical locks/keys sold separately.",
+          "citation_anchor": "ESSB 5814 — Investigation & Security Services IGS"
+        },
+        {
+          "id": "security_audit_mixed",
+          "label": "Standalone security advisory or bundled IT/cybersecurity monitoring",
+          "verdict": "MIXED_REVIEW",
+          "bo_before": "Service & Other B&O",
+          "bo_after": "Check IGS (Security vs. IT Services)",
+          "summary": "Cybersecurity monitoring and network defense may be taxable as IT services even when outside traditional physical guard definitions.",
+          "exclusion_notes": "Check both the Security IGS and the IT Services IGS before treating any digital or advisory security retainer as non-taxable.",
+          "bundled_warning": "Separate physical locksmith/non-taxable advisory from monitored security and IT tooling on distinct invoice lines.",
+          "pre_oct_2025_rule": "Check existing-contract transition guidance for multi-year security agreements signed before Oct 1, 2025.",
+          "citation_anchor": "ESSB 5814 — Investigation & Security Services IGS"
+        }
+      ]
+    }
+  ]
+}
